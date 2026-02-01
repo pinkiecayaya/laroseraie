@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - La Roseraie</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="main-title">La Roseraie</h1>
+            <p class="subtitle">Flower Shop</p>
+        </header>
+
+        <!-- Back Button -->
+        <div class="back-button">
+            <a href="cart.html" class="back-link">
+                <span class="arrow">←</span>
+                <span class="back-text">CHECKOUT</span>
+            </a>
+        </div>
+
+        <!-- Order Summary -->
+        <div id="checkout-items" class="checkout-items">
+            <!-- Items will be dynamically added here -->
+        </div>
+
+        <!-- Customer Information Form -->
+        <div class="customer-form">
+            <h3 class="section-title">Customer Information</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="customer-name">Full Name *</label>
+                    <input type="text" id="customer-name" class="form-input" placeholder="Enter your name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="customer-phone">Phone Number *</label>
+                    <input type="tel" id="customer-phone" class="form-input" placeholder="e.g., 081234567890" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="customer-email">Email Address (Optional)</label>
+                <input type="email" id="customer-email" class="form-input" placeholder="your.email@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="address">Delivery Address *</label>
+                <textarea id="address" class="address-input" placeholder="Enter your complete delivery address..." rows="3" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="notes">Order Notes (Optional)</label>
+                <textarea id="notes" class="notes-input" placeholder="Any special requests or instructions for your order..." rows="2"></textarea>
+            </div>
+        </div>
+
+        <!-- Payment Method Section -->
+        <div class="payment-section">
+            <h3 class="section-title">Payment Method</h3>
+            <p class="payment-subtitle">Please choose your payment method and transfer to the account below:</p>
+            
+            <div class="payment-options">
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="gopay" id="payment-gopay" required>
+                    <div class="payment-card">
+                        <div class="payment-icon">📱</div>
+                        <div class="payment-details">
+                            <div class="payment-name">GoPay</div>
+                            <div class="payment-number">085882175090</div>
+                            <div class="payment-holder">A.n Cahaya Lailla Ramadhani</div>
+                        </div>
+                    </div>
+                </label>
+                
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="bca" id="payment-bca" required>
+                    <div class="payment-card">
+                        <div class="payment-icon">🏦</div>
+                        <div class="payment-details">
+                            <div class="payment-name">BCA Transfer</div>
+                            <div class="payment-number">7651967191</div>
+                            <div class="payment-holder">A.n Cahaya Lailla Ramadhani</div>
+                        </div>
+                    </div>
+                </label>
+                
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="cash" id="payment-cash" required>
+                    <div class="payment-card">
+                        <div class="payment-icon">💵</div>
+                        <div class="payment-details">
+                            <div class="payment-name">Cash on Delivery</div>
+                            <div class="payment-desc">Pay when flowers are delivered</div>
+                        </div>
+                    </div>
+                </label>
+            </div>
+            
+            <div class="payment-notice">
+                <strong>⚠️ Important:</strong> For GoPay and BCA Transfer, please complete payment before delivery. Send payment proof via WhatsApp after checkout.
+            </div>
+        </div>
+
+        <div class="delivery-section">
+            <p class="delivery-text">🚚 DELIVERY BY STAFF</p>
+        </div>
+
+        <!-- Checkout Button -->
+        <div class="checkout-container">
+            <button class="checkout-btn" onclick="confirmOrder()">
+                CHECKOUT (<span id="checkout-total">0</span>)
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Display checkout items
+        displayCheckout();
+    </script>
+</body>
+</html>

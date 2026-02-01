@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Roseraie - Flower Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="main-title">La Roseraie</h1>
+            <p class="subtitle">Flower Shop</p>
+        </header>
+
+        <!-- Flower Catalog -->
+        <div class="catalog-grid">
+            <!-- Rose -->
+            <div class="flower-card">
+                <div class="flower-frame" onclick="showFlowerDetail('Rose', 'images/rose.jpg', 15000, 'Symbol of love, romance, and passion', 'The rose is the ultimate symbol of love and romance. Available in stunning pink and red varieties, our roses are carefully selected for their beauty and freshness. Perfect for expressing deep feelings, anniversaries, romantic occasions, or simply to brighten someone\'s day. Each stem represents elegance and timeless beauty.')">
+                    <img src="images/rose.jpg" alt="Rose" class="flower-image">
+                    <div class="price-badge">15K</div>
+                </div>
+                <h3 class="flower-name">ROSE</h3>
+                <p class="flower-description">Symbol of love, romance, and passion</p>
+                <button class="add-btn" onclick="event.stopPropagation(); addToCart('Rose', 15000, 'images/rose.jpg')">+</button>
+            </div>
+
+            <!-- Tulip -->
+            <div class="flower-card">
+                <div class="flower-frame" onclick="showFlowerDetail('Tulip', 'images/tulip.jpg', 15000, 'Perfect love, elegance, and grace', 'Tulips represent perfect love and elegance. These beautiful spring flowers come in vibrant colors and graceful shapes. Originally from Central Asia and popularized in the Netherlands, tulips continue to grow even after being cut, symbolizing eternal love and new beginnings. Ideal for spring celebrations, birthdays, and home decoration.')">
+                    <img src="images/tulip.jpg" alt="Tulip" class="flower-image">
+                    <div class="price-badge">15K</div>
+                </div>
+                <h3 class="flower-name">TULIP</h3>
+                <p class="flower-description">Perfect love, elegance, and grace</p>
+                <button class="add-btn" onclick="event.stopPropagation(); addToCart('Tulip', 15000, 'images/tulip.jpg')">+</button>
+            </div>
+
+            <!-- Orchid -->
+            <div class="flower-card">
+                <div class="flower-frame" onclick="showFlowerDetail('Orchid', 'images/orchid.jpg', 12000, 'Luxury, exotic beauty, and strength', 'Orchids symbolize luxury, exotic beauty, and refinement. These sophisticated flowers are known for their long-lasting blooms and elegant appearance. With proper care, orchids can bloom multiple times per year and live for decades. Their unique shape and delicate petals make them perfect for special occasions and elegant gifts.')">
+                    <img src="images/orchid.jpg" alt="Orchid" class="flower-image">
+                    <div class="price-badge">12K</div>
+                </div>
+                <h3 class="flower-name">ORCHID</h3>
+                <p class="flower-description">Luxury, exotic beauty, and strength</p>
+                <button class="add-btn" onclick="event.stopPropagation(); addToCart('Orchid', 12000, 'images/orchid.jpg')">+</button>
+            </div>
+
+            <!-- Lily -->
+            <div class="flower-card">
+                <div class="flower-frame" onclick="showFlowerDetail('Lily', 'images/lily.jpg', 20000, 'Purity, commitment, and devotion', 'Lilies are symbols of purity, commitment, and rebirth. These magnificent flowers feature large, fragrant blooms that make a stunning statement. One of the oldest cultivated flowers in the world, lilies have been revered in many cultures. Perfect for weddings, religious ceremonies, and sympathy arrangements. Their sweet fragrance fills any room.')">
+                    <img src="images/lily.jpg" alt="Lily" class="flower-image">
+                    <div class="price-badge">20K</div>
+                </div>
+                <h3 class="flower-name">LILY</h3>
+                <p class="flower-description">Purity, commitment, and devotion</p>
+                <button class="add-btn" onclick="event.stopPropagation(); addToCart('Lily', 20000, 'images/lily.jpg')">+</button>
+            </div>
+
+            <!-- Carnation -->
+            <div class="flower-card">
+                <div class="flower-frame" onclick="showFlowerDetail('Carnation', 'images/carnation.jpg', 12000, 'Fascination, distinction, and love', 'Carnations symbolize fascination, distinction, and love. These charming flowers feature ruffled petals and an incredibly long vase life of 2-3 weeks, making them excellent value. Used in Greek ceremonial crowns in ancient times, carnations remain popular today. Perfect for Mother\'s Day, long-lasting bouquets, and budget-friendly expressions of affection.')">
+                    <img src="images/carnation.jpg" alt="Carnation" class="flower-image">
+                    <div class="price-badge">12K</div>
+                </div>
+                <h3 class="flower-name">CARNATION</h3>
+                <p class="flower-description">Fascination, distinction, and love</p>
+                <button class="add-btn" onclick="event.stopPropagation(); addToCart('Carnation', 12000, 'images/carnation.jpg')">+</button>
+            </div>
+
+            <!-- Baby's Breath -->
+            <div class="flower-card">
+                <div class="flower-frame" onclick="showFlowerDetail('Baby\'s Breath', 'images/baby-breath.jpg', 10000, 'Everlasting love, purity, innocence', 'Baby\'s Breath symbolizes everlasting love, purity, and innocence. These delicate flowers create cloud-like clusters of tiny white blooms that add romance and softness to any arrangement. Perfect as a filler flower to complement other blooms or stunning on their own. Can be dried for long-lasting decoration. Essential for wedding bouquets and romantic arrangements.')">
+                    <img src="images/baby-breath.jpg" alt="Baby's Breath" class="flower-image">
+                    <div class="price-badge">10K</div>
+                </div>
+                <h3 class="flower-name">BABY'S BREATH</h3>
+                <p class="flower-description">Everlasting love, purity, innocence</p>
+                <button class="add-btn" onclick="event.stopPropagation(); addToCart('Baby\'s Breath', 10000, 'images/baby-breath.jpg')">+</button>
+            </div>
+        </div>
+
+        <!-- Flower Detail Modal -->
+        <div id="flowerModal" class="modal">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeFlowerDetail()">&times;</span>
+                <div class="modal-body">
+                    <div class="modal-image-container">
+                        <img id="modalImage" src="" alt="" class="modal-image">
+                        <div id="modalPrice" class="modal-price-badge"></div>
+                    </div>
+                    <div class="modal-info">
+                        <h2 id="modalTitle" class="modal-title"></h2>
+                        <p id="modalShortDesc" class="modal-short-desc"></p>
+                        <p id="modalLongDesc" class="modal-long-desc"></p>
+                        <button id="modalAddBtn" class="modal-add-btn" onclick="">
+                            <span class="btn-icon">🛒</span> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Button -->
+        <div class="cart-button-container">
+            <button class="cart-btn" onclick="goToCart()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <span id="cart-count" class="cart-count">0</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - La Roseraie</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container confirmation-page">
+        <!-- Header -->
+        <header>
+            <h1 class="main-title">La Roseraie</h1>
+            <p class="subtitle">Flower Shop</p>
+        </header>
+
+        <!-- Thank You Message -->
+        <div class="thank-you-container">
+            <h2 class="thank-you-title">THANK YOU</h2>
+            <h2 class="thank-you-title">FOR YOUR ORDER</h2>
+            <p class="order-number" id="orderNumber" style="text-align: center; color: #ff69b4; font-size: 1.3rem; margin-top: 20px;"></p>
+        </div>
+
+        <!-- Order Receipt -->
+        <div class="receipt-container" id="receiptContainer">
+            <div class="receipt-header">
+                <h1 class="receipt-title">La Roseraie</h1>
+                <p class="receipt-subtitle">Flower Shop</p>
+                <div class="receipt-divider"></div>
+            </div>
+
+            <div class="receipt-info">
+                <div class="receipt-row">
+                    <span class="receipt-label">Order Number:</span>
+                    <span class="receipt-value" id="receiptOrderNumber">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Date:</span>
+                    <span class="receipt-value" id="receiptDate">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Customer:</span>
+                    <span class="receipt-value" id="receiptCustomer">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Phone:</span>
+                    <span class="receipt-value" id="receiptPhone">-</span>
+                </div>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-items" id="receiptItems">
+                <!-- Order items will be added here -->
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-total">
+                <div class="receipt-row total-row">
+                    <span class="receipt-label">TOTAL:</span>
+                    <span class="receipt-value" id="receiptTotal">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-payment" id="receiptPayment">
+                <!-- Payment info will be added here -->
+            </div>
+
+            <div class="receipt-address">
+                <div class="receipt-label">Delivery Address:</div>
+                <div class="receipt-value" id="receiptAddress">-</div>
+            </div>
+
+            <div class="receipt-footer">
+                <p>Thank you for your order!</p>
+                <p>🌸 La Roseraie - Where flowers bloom 🌸</p>
+            </div>
+        </div>
+
+        <!-- Download Button -->
+        <div class="download-container">
+            <button class="download-btn" onclick="downloadReceipt()">
+                <span class="btn-icon">📥</span>
+                Download Order Receipt
+            </button>
+        </div>
+
+        <!-- Back to Home Button -->
+        <div class="back-home-container">
+            <a href="index.html" class="back-home-btn">
+                <span>← Back to Shop</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- html2canvas library for converting to image -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        // Get order data from localStorage
+        const orderNumber = localStorage.getItem('lastOrderNumber');
+        const paymentMethod = localStorage.getItem('lastPaymentMethod');
+        const orderData = JSON.parse(localStorage.getItem('lastOrderData') || '{}');
+        
+        if (orderNumber) {
+            document.getElementById('orderNumber').textContent = 'Order #' + orderNumber;
+            document.getElementById('receiptOrderNumber').textContent = orderNumber;
+        }
+        
+        // Set current date
+        const currentDate = new Date();
+        const dateString = currentDate.toLocaleDateString('id-ID', { 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        document.getElementById('receiptDate').textContent = dateString;
+        
+        // Set customer info
+        if (orderData.name) {
+            document.getElementById('receiptCustomer').textContent = orderData.name;
+        }
+        if (orderData.phone) {
+            document.getElementById('receiptPhone').textContent = orderData.phone;
+        }
+        if (orderData.address) {
+            document.getElementById('receiptAddress').textContent = orderData.address;
+        }
+        
+        // Display order items
+        if (orderData.cart && orderData.cart.length > 0) {
+            const itemsContainer = document.getElementById('receiptItems');
+            let totalAmount = 0;
+            
+            orderData.cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                totalAmount += subtotal;
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'receipt-item';
+                itemDiv.innerHTML = `
+                    <div class="receipt-item-row">
+                        <span class="receipt-item-name">${item.name}</span>
+                        <span class="receipt-item-price">Rp ${formatPrice(item.price)}</span>
+                    </div>
+                    <div class="receipt-item-row">
+                        <span class="receipt-item-qty">${item.quantity} x Rp ${formatPrice(item.price)}</span>
+                        <span class="receipt-item-subtotal">Rp ${formatPrice(subtotal)}</span>
+                    </div>
+                `;
+                itemsContainer.appendChild(itemDiv);
+            });
+            
+            document.getElementById('receiptTotal').textContent = 'Rp ' + formatPrice(totalAmount);
+        }
+        
+        // Display payment method
+        if (paymentMethod) {
+            const paymentContainer = document.getElementById('receiptPayment');
+            let paymentHTML = '<div class="receipt-payment-box">';
+            paymentHTML += '<div class="receipt-label">Payment Method:</div>';
+            paymentHTML += '<div class="receipt-payment-method">' + paymentMethod + '</div>';
+            
+            // Show payment instructions if not cash
+            if (paymentMethod.includes('GoPay')) {
+                paymentHTML += '<div class="receipt-payment-note">';
+                paymentHTML += '<strong>📱 Payment Instructions:</strong><br>';
+                paymentHTML += '1. Transfer to: <strong>085882175090</strong><br>';
+                paymentHTML += '2. A.n: <strong>Cahaya Lailla Ramadhani</strong><br>';
+                paymentHTML += '3. Send payment proof via WhatsApp<br>';
+                paymentHTML += '4. Wait for confirmation';
+                paymentHTML += '</div>';
+            } else if (paymentMethod.includes('BCA')) {
+                paymentHTML += '<div class="receipt-payment-note">';
+                paymentHTML += '<strong>🏦 Payment Instructions:</strong><br>';
+                paymentHTML += '1. Transfer to BCA: <strong>7651967191</strong><br>';
+                paymentHTML += '2. A.n: <strong>Cahaya Lailla Ramadhani</strong><br>';
+                paymentHTML += '3. Send payment proof via WhatsApp<br>';
+                paymentHTML += '4. Wait for confirmation';
+                paymentHTML += '</div>';
+            } else {
+                paymentHTML += '<div class="receipt-payment-note">';
+                paymentHTML += '💵 Pay when flowers are delivered';
+                paymentHTML += '</div>';
+            }
+            
+            paymentHTML += '</div>';
+            paymentContainer.innerHTML = paymentHTML;
+        }
+        
+        // Helper function to format price
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        
+        // Function to download receipt as image
+        function downloadReceipt() {
+            const receiptElement = document.getElementById('receiptContainer');
+            const downloadBtn = document.querySelector('.download-btn');
+            
+            // Show loading state
+            downloadBtn.innerHTML = '<span class="btn-icon">⏳</span> Generating...';
+            downloadBtn.disabled = true;
+            
+            // Use html2canvas to convert to image
+            html2canvas(receiptElement, {
+                backgroundColor: '#ffffff',
+                scale: 2, // Higher quality
+                logging: false,
+                useCORS: true
+            }).then(canvas => {
+                // Convert canvas to blob
+                canvas.toBlob(function(blob) {
+                    // Create download link
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.download = 'LaRoseraie_Order_' + (orderNumber || 'Receipt') + '.png';
+                    link.href = url;
+                    link.click();
+                    
+                    // Cleanup
+                    URL.revokeObjectURL(url);
+                    
+                    // Reset button
+                    downloadBtn.innerHTML = '<span class="btn-icon">✅</span> Downloaded!';
+                    setTimeout(() => {
+                        downloadBtn.innerHTML = '<span class="btn-icon">📥</span> Download Order Receipt';
+                        downloadBtn.disabled = false;
+                    }, 2000);
+                });
+            }).catch(error => {
+                console.error('Error generating image:', error);
+                alert('Failed to generate receipt image. Please try again.');
+                downloadBtn.innerHTML = '<span class="btn-icon">📥</span> Download Order Receipt';
+                downloadBtn.disabled = false;
+            });
+        }
+        
+        // Clear stored data after a delay (optional)
+        setTimeout(() => {
+            localStorage.removeItem('lastOrderNumber');
+            localStorage.removeItem('lastPaymentMethod');
+            localStorage.removeItem('lastOrderData');
+        }, 300000); // Clear after 5 minutes
+        
+        // Clear cart
+        localStorage.removeItem('cart');
+    </script>
+</body>
+</html>

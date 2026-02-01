@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart - La Roseraie</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="main-title">La Roseraie</h1>
+            <p class="subtitle">Flower Shop</p>
+        </header>
+
+        <!-- Back Button -->
+        <div class="back-button">
+            <a href="index.html" class="back-link">
+                <span class="arrow">←</span>
+                <span class="back-text">MY CART</span>
+            </a>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items" class="cart-items">
+            <!-- Items will be dynamically added here -->
+        </div>
+
+        <!-- Empty cart placeholder -->
+        <div id="empty-cart" class="empty-cart" style="display: none;">
+            <div class="empty-frame">
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+
+        <!-- Checkout Button -->
+        <div class="checkout-container">
+            <button class="checkout-btn" onclick="goToCheckout()">
+                CHECKOUT (<span id="total-items">0</span>)
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Display cart items
+        displayCart();
+    </script>
+</body>
+</html>
